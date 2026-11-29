@@ -31,7 +31,7 @@ function Dashboard() {
         </nav><Outlet/>
         </div>
         <div className="flex justify-center items-center">
-        User Details<br></br>
+        User Detailss<br></br>
         Email : {userdata.email}<br></br>
         Password : {userdata.password}<br></br>
         </div>
