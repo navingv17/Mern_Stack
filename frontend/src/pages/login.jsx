@@ -13,17 +13,21 @@ function Login(){
       [e.target.name]:e.target.value
       })
     }
-    const print=(e)=>{
+    const print=async(e)=>{
       e.preventDefault()
-      console.log("login data",logindata)
-      const userdata=location.state
-      console.log("userdata",userdata)
-      if(userdata.email===logindata.email && userdata.password===logindata.password){
-      alert("Login successful!")
-      navigate("/dashboard",{state:logindata})}
-      else{
-      alert ("INVALID CREDENTIALS!")
-      }
+      try{
+            const response= await API.post("/api/users/login",logindata)
+        if(response.data.success===true){
+            alert("Login success!")
+            navigate("/dashboard",{state:logindata})
+        }
+        else{
+            alert("login failed")
+        }
+        }
+        catch(error){
+            console.log(error.response.data)
+        }
     }
     return(     
     <div>
@@ -51,5 +55,5 @@ function Login(){
     <p className="text-center">Don't have an account?<Link className="text-blue-700"to="/register">Register</Link></p>    
     </div>
     )
-}
+  }
 export default Login

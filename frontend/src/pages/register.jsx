@@ -8,6 +8,7 @@ function Register() {
         resolver:zodResolver(registerSchema)
     })
     const navigate=useNavigate();
+
     const onSubmit=async(data)=>{
         console.log(data)
         try{
@@ -17,11 +18,13 @@ function Register() {
             navigate("/login",{state:data})
         }
         else{
-            alert("failed")
-        }}
+            alert("reg. failed")
+        }
+        }
         catch(error){
-            console.log(error)
+            console.log(error.response.data)
         }}
+
     return ( 
         <div>
         <br></br>

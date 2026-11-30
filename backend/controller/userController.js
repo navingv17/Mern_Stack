@@ -1,8 +1,27 @@
-const User= require("../models/user")
+const user = require("../models/user")
 
 const registerUser=async(req, res)=>{
     try{
         const {name,age,email,password}=req.body
+        
+        if(!name || !age|| !email || !password){
+            return res.status(400).json({
+                success:false,
+                message:"fields are missing",
+                data:error
+            })
+        }
+
+        const extinguser=await user.findOne({email})
+
+        if(extinguser){
+            return res.status(409).json({
+                success:false,
+                message:"already exists",
+                exist:true,
+                data:email
+            })
+        }
 
         const data=new User({
             name,
@@ -17,7 +36,8 @@ const registerUser=async(req, res)=>{
             message:"Data stored successfully",
             data: data
         })
-    }catch(error){
+    }
+    catch(error){
         res.status(500).json({
             success:false,
             message:"Registration failed",
@@ -26,49 +46,40 @@ const registerUser=async(req, res)=>{
     }
 }
 
-// const getAllUsers = async (req, res) => {
-//   try {
+const loginUser=async(req,res)=>{
+    try{
+    const {email,password}=req.body;
+    const user=await User.findOne({email})
+    if(!user){
+        return res.status(400).json({
+            success:false,
+            message:"No user id found"
+        })
+    }
+    if(user.password !== password){
+        return res.status(400).json({
+            success:false,
+            message:"incorrect password"    
+        })
+    }
+    return res.status(200).json({
+        success:true,
+        message:"login success",
+        user:{
+            name:user.name,
+            id:user._id,
+            email:user.email,
+            password:user.password,
+            age:user.age
+        }    
+    })}
+    catch(error){
+        res.status(500).json({
+            success:false,
+            message:"Login failed",
+            data: error,message
+        })
+    }
+}
 
-//     const users = await User.find().select("-password");
-
-//     return res.status(200).json({
-//       success: true,
-//       count: users.length,
-//       data: users,
-//     });
-//   } catch (error) {
-//     return res.status(500).json({
-//       success: false,
-//       message: "Failed to fetch users",
-//       data: error.message,
-//     });
-//   }
-// };
-
-// // Get a single user by ID (e.g., /api/users/:id)
-// const getUserById = async (req, res) => {
-//   try {
-//     const user = await User.findById(req.params.id).select("-password");
-
-//     if (!user) {
-//       return res.status(404).json({
-//         success: false,
-//         message: "User not found",
-//       });
-//     }
-
-//     return res.status(200).json({
-//       success: true,
-//       data: user,
-//     });
-//   } catch (error) {
-//     return res.status(500).json({
-//       success: false,
-//       message: "Failed to fetch user",
-//       data: error.message,
-//     });
-//   }
-// };
-// module.exports={getAllUsers}
-// module.exports={getUserById}
-module.exports={registerUser}
+module.exports={registerUser,loginUser}
