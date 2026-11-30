@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import ki from "../assets/ki.jpg"
+import API from "../components/api"
 import { useLocation, useNavigate,Link } from 'react-router-dom'
 function Login(){
     const location=useLocation();
@@ -19,14 +20,11 @@ function Login(){
             const response= await API.post("/api/users/login",logindata)
         if(response.data.success===true){
             alert("Login success!")
-            navigate("/dashboard",{state:logindata})
-        }
-        else{
-            alert("login failed")
+            navigate("/dashboard",{state:response.data.message})
         }
         }
         catch(error){
-            console.log(error.response.data)
+            alert(error)
         }
     }
     return(     

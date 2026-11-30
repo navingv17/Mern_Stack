@@ -12,17 +12,17 @@ function Register() {
     const onSubmit=async(data)=>{
         console.log(data)
         try{
-            const response=await API.post("/api/users/register",data)
+        const response=await API.post("/api/users/register",data)
         if(response.data.success===true){
             alert("Successfully registered")
             navigate("/login",{state:data})
         }
         else{
-            alert("reg. failed")
+            alert("Registration failed")
         }
         }
         catch(error){
-            console.log(error.response.data)
+            alert(errorr)
         }}
 
     return ( 
@@ -37,7 +37,7 @@ function Register() {
 
             <label htmlFor="age" >
             Age :  <input id="age"className="border border-gray-300 rounded-md px-3 py-2 focus:outline-2 focus:outline-offset-2 focus:outline-blue-600"
-            type=" number" placeholder="Enter your age" {...register("age")}/>
+            type="number" placeholder="Enter your age" {...register("age")}/>
             <p style={{ color: 'red', fontStyle: 'italic', marginTop: '4px' }}>{errors.age?.message}</p></label>
 
             <label htmlFor="email">
