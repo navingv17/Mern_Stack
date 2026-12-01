@@ -22,7 +22,7 @@ function Register() {
         }
         }
         catch(error){
-            alert(errorr)
+            alert("Error")
         }}
 
     return ( 

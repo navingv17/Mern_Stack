@@ -17,7 +17,7 @@ function Login(){
     const print=async(e)=>{
       e.preventDefault()
       try{
-            const response= await API.post("/api/users/login",logindata)
+        const response= await API.post("/api/users/login",logindata)
         if(response.data.success===true){
             alert("Login success!")
             navigate("/dashboard",{state:response.data.message})
@@ -37,7 +37,7 @@ function Login(){
     
     <div>
     Email :  <input required className="border border-gray-300 rounded-md px-3 py-2 focus:outline-2 focus:outline-offset-2 focus:outline-blue-600" 
-                type="email" placeholder='Enter email' name="email" onChange={handlechange}></input>
+                type="email" placeholder='Enter emaill' name="email" onChange={handlechange}></input>
     </div> 
 
     <div>
