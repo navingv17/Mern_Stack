@@ -3,15 +3,13 @@ const User = require("../models/user")
 const registerUser=async(req, res)=>{
     try{
         const {name,age,email,password}=req.body
-        if(!name || !age|| !email || !password){
-            return res.status(400).json({
-                success:false,
-                message:"fields are missing"
-            })
-        }
-
+        // if(!name || !age|| !email || !password){
+        //     return res.status(400).json({
+        //         success:false,
+        //         message:"fields are missing"
+        //     })
+        // }
         const extinguser=await User.findOne({email})
-
         if(extinguser){
             return res.status(409).json({
                 success:false,
@@ -36,6 +34,17 @@ const registerUser=async(req, res)=>{
         })
     }
     catch(error){
+        if(error.message==="Validation error"){
+            return res.status(409).json({
+            success:false,
+            message:error.message
+        })}
+        if(error.code===11000){
+            return res.status(400).json({
+                success:false,
+                message:"Email already exists",
+            })
+        }
         res.status(500).json({
             success:false,
             message:"Registration failed",
@@ -51,13 +60,13 @@ const loginUser=async(req,res)=>{
     if(!user){
         return res.status(400).json({
             success:false,
-            message:"No user id found"
+            message:"Incorrect email"
         })
     }
     if(user.password !== password){
         return res.status(400).json({
             success:false,
-            message:"incorrect password"    
+            message:"Incorrect password"    
         })
     }
      res.status(200).json({
