@@ -64,7 +64,7 @@ const loginUser=async(req,res)=>{
             message:"Incorrect email"
         })
     }
-    const isLogin=await bcrypt.compare(password,user.password)
+    const isLogin= await bcrypt.compare(password,user.password)
     if(!isLogin){
         return res.status(400).json({
             success:false,
@@ -91,4 +91,20 @@ const loginUser=async(req,res)=>{
 }
 }
 
-module.exports={registerUser,loginUser}
+const getUsers=async(req,res)=>{
+    try{
+        const users=await User.find().select("-password")
+        res.status(200).json({
+            success:true,
+            message:"data fetched",
+            data:users
+        })
+    }catch{
+        res.status(500).json({
+            success:"fals",
+            message:error.message
+        })
+    }
+}
+
+module.exports={registerUser,loginUser,getUsers}
