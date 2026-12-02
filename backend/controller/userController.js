@@ -1,5 +1,10 @@
 const User = require("../models/user")
 const bcrypt=require("bcrypt")
+const jwt=require("jsonwebtoken")
+const dotenv=require("dotenv")
+dotenv.config()
+
+const { ProfileContextImpl } = require("twilio/lib/rest/memory/v1/profile")
 const registerUser=async(req, res)=>{
     try{
         const {name,age,email,password}=req.body
@@ -71,11 +76,21 @@ const loginUser=async(req,res)=>{
             message:"Incorrect password"    
         })
     }
+    const token=jwt.sign(
+        {
+            id:user._id,
+            role:"user"
+        },
+        process.env.JWT_SECRET,{
+            expiresIn : process.env.JWT_EXPIRES
+        })
+    
      res.status(200).json({
         success:true,
         message:"login success",
         user:{
             id:user._id,
+            token:token,
             name:user.name,
             email:user.email,
             password:user.password,

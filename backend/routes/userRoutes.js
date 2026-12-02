@@ -5,5 +5,9 @@ const {registerUser, loginUser,getUsers}=require("../controller/userController")
 
 router.post("/register",registerUser);
 router.post("/login",loginUser);
-router.get("/getusers",getUsers);
+router.get("/getusers",
+    authmiddleware,
+    authorizedrole("admin"),
+    getUsers
+);
 module.exports=router;

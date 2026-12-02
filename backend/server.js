@@ -5,11 +5,10 @@ const userRoutes = require("./routes/userRoutes")
 const dotenv=require("dotenv")
 dotenv.config()
 connectDB()
-
 const app=express()
-
 app.use(cors())
 app.use(express.json())
+
 app.use("/api/users", userRoutes);
 
 app.listen(5001,()=>{
