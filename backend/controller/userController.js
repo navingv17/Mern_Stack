@@ -4,7 +4,6 @@ const jwt=require("jsonwebtoken")
 const dotenv=require("dotenv")
 dotenv.config()
 
-const { ProfileContextImpl } = require("twilio/lib/rest/memory/v1/profile")
 const registerUser=async(req, res)=>{
     try{
         const {name,age,email,password}=req.body
@@ -14,8 +13,8 @@ const registerUser=async(req, res)=>{
         //         message:"fields are missing"
         //     })
         // }
-        const extinguser=await User.findOne({email})
-        if(extinguser){
+        const existinguser=await User.findOne({email})
+        if(existinguser){
             return res.status(409).json({
                 success:false,
                 message:"already exists",
@@ -82,18 +81,17 @@ const loginUser=async(req,res)=>{
             role:"user"
         },
         process.env.JWT_SECRET,{
-            expiresIn : process.env.JWT_EXPIRES
+            expiresIn : "1d"
         })
-    
+    console.log(token)
      res.status(200).json({
         success:true,
         message:"login success",
+        token:token,
         user:{
             id:user._id,
-            token:token,
             name:user.name,
             email:user.email,
-            password:user.password,
             age:user.age
         }    
     })}

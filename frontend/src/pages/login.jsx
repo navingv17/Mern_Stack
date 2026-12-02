@@ -21,9 +21,9 @@ function Login(){
         if(response.data.success===true){
           
         localStorage.setItem("token", response.data.token)  
-          
+        console.log("Token stored:", localStorage.getItem("token")); 
           alert("Login success!")
-            navigate("/dashboard",{state:response.data.message})
+            navigate("/admin/userdetails",{state:response.data.message})
         }
         }
         catch(error){

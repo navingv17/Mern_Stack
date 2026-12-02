@@ -32,7 +32,6 @@ function App() {
     <Route path="login" element={<Login/>}/>
     <Route path="calender" element={<Calender/>}/>
     <Route path="client" element={<Client/>}/>
-    
     <Route path="register" element={<Register/>}/>
     <Route path="/admin" element={<Admin/>}>
       <Route path="dash" element={<Dash/>}/>

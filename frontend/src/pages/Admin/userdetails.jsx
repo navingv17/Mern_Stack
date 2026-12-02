@@ -3,27 +3,34 @@ import API from "../../components/api";
 function UserDetails() {
     const [userdata,setUserdata]=useState([])
     useEffect(()=>{
-        try{
+        
             const getdata=async()=>{
-                const response=await API.get("/api/users/getusers")
+                try{
+                const token=localStorage.getItem("token")
+                if (!token) {
+            console.log("Token not found. Please login.");
+            
+}
+                const response=await API.get("/api/users/getusers",{
+                    headers:{
+                        Authorization:`Bearer ${token}`
+                    }
+                })
                 if(response.data.success){
                     setUserdata(response.data.data)
                 }
                 else{
                     console.log("No data")
                 }} 
-                getdata()  
-        }catch(error){
-        console.log(error.message)
-    }
+                  
+        catch(error) {
+    console.log("Error status:", error.response?.status);
+    console.log("Backend error:", error.response?.data);
+    console.log("Error message:", error.message);
+}}
+    getdata()
+},[]);
     
-},[])
-    
-    const  checkendpoint=async()=>{
-        const response=await API.get("/api/get")
-        console.log(response.data)
-    }
-
     return ( 
         <div>Dashboard page
             <table>
