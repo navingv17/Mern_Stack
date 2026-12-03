@@ -30,15 +30,15 @@ function Dashboard() {
         </div>
         </nav><Outlet/>
         </div>
-        <div className="flex justify-center items-center">
+        {/* <div className="flex justify-center items-center">
         User Details<br></br>
         Email : {userdata.email}<br></br>
         Password : {userdata.password}<br></br>
-        </div>
+        </div> */}
         <div className="flex justify-center items-center"><button className=" bg-blue-600 text-white font-medium px-4 py-2 rounded-lg shadow-sm hover:bg-blue-700 active:bg-blue-800  transition-colors cursor-pointer" 
         onClick={display}>Display details</button></div>
         <button onClick={()=>setCount(count+1)}>count</button><br></br>
-        <button onClick={()=>checkendpoint()}>API</button>
+        {/* <button onClick={()=>checkendpoint()}>API</button> */}
         </div> 
         
      );

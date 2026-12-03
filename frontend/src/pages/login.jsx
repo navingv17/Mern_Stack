@@ -2,6 +2,7 @@ import { useState } from 'react'
 import ki from "../assets/ki.jpg"
 import API from "../components/api"
 import { useLocation, useNavigate,Link } from 'react-router-dom'
+import {jwtDecode} from "jwt-decode"
 function Login(){
     const location=useLocation();
     const navigate=useNavigate();
@@ -17,13 +18,18 @@ function Login(){
     const print=async(e)=>{
       e.preventDefault()
       try{
-        const response= await API.post("/api/users/login",logindata)
+        const response= await API.post("/api/auth/login",logindata)
         if(response.data.success===true){
-          
         localStorage.setItem("token", response.data.token)  
-        console.log("Token stored:", localStorage.getItem("token")); 
+        console.log("Token stored:", localStorage.getItem("token"));
+        const decode=jwtDecode(response.data.token)
+        if(decode.role==="admin"){ 
           alert("Login success!")
-            navigate("/admin/userdetails",{state:response.data.message})
+            navigate("/admin/userdetails",{state:response.data.message})}
+            else{
+              alert("Login success!")
+            navigate("/dashboard",{state:response.data.message})
+            }
         }
         }
         catch(error){
