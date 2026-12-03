@@ -50,11 +50,7 @@ const registerUser=async(req, res)=>{
                 message:"Email already exists",
             })
         }
-        res.status(500).json({
-            success:false,
-            message:"Registration failed",
-            data: error.message
-        })
+        next(error)
     }
 }
 
@@ -97,11 +93,7 @@ const loginUser=async(req,res)=>{
         }    
     })}
     catch(error){
-    res.status(500).json({
-        success:false,
-        message:"Login failed",
-        data:error.message
-    })
+    next(error)
 }
 }
 module.exports={registerUser,loginUser}

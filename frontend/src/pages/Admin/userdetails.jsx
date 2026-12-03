@@ -32,7 +32,7 @@ function UserDetails() {
 },[]);
     
     return ( 
-        <div>Dashboard page
+        <div>
             <table>
                 <thead>
                     <tr>
