@@ -47,7 +47,7 @@ function Login(){
     <div>
     Email :  <input required className="border border-gray-300 rounded-md px-3 py-2 focus:outline-2 focus:outline-offset-2 focus:outline-blue-600" 
                 type="email" placeholder='Enter emaill' name="email" onChange={handlechange}></input>
-    </div> 
+    </div>  
 
     <div>
     Password :  <input required className="border border-gray-300 rounded-md px-3 py-2 focus:outline-2 focus:outline-offset-2 focus:outline-blue-600" 

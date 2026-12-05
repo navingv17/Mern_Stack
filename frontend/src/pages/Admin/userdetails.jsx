@@ -4,32 +4,29 @@ function UserDetails() {
     const [userdata,setUserdata]=useState([])
     useEffect(()=>{
         
-            const getdata=async()=>{
-                try{
-                const token=localStorage.getItem("token")
-                if (!token) {
-            console.log("Token not found. Please login.");
-            
-}
-                const response=await API.get("/api/users/getusers",{
-                    headers:{
-                        Authorization:`Bearer ${token}`
-                    }
-                })
-                if(response.data.success){
-                    setUserdata(response.data.data)
-                }
-                else{
-                    console.log("No data")
-                }} 
-                  
+    const getdata=async()=>{
+        try{
+        const token=localStorage.getItem("token")
+        if (!token) {
+        console.log("Token not found. Please login.");
+        }   
+        const response=await API.get("/api/users/getusers",{
+            headers:{
+                Authorization:`Bearer ${token}`
+            }
+        })
+        if(response.data.success){
+            setUserdata(response.data.data)
+        }
+        else{
+            console.log("Noo data")
+        }} 
+          
         catch(error) {
-    console.log("Error status:", error.response?.status);
-    console.log("Backend error:", error.response?.data);
-    console.log("Error message:", error.message);
-}}
+            console.log(error.message);
+        }}
     getdata()
-},[]);
+    },[]);
     
     return ( 
         <div>
