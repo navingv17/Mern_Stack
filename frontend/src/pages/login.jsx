@@ -27,7 +27,7 @@ function Login(){
           alert("Login success!")
             navigate("/admin/userdetails",{state:response.data.message})}
             else{
-              alert("Login success!")
+              alert("Login success!!")
             navigate("/dashboard",{state:response.data.message})
             }
         }
