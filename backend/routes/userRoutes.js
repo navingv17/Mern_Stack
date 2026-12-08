@@ -4,6 +4,8 @@ const {getUsers,getuserbyId, updateuserprofile,uploadProfilePhoto,getProfilePhot
 const authmiddleware=require("../middleware/authmiddleware");
 const authorizedrole = require("../middleware/rolemiddleware");
 const upload=require("../middleware/uploadmiddleware")
+
+
 router.get("/getusers",
     authmiddleware,
     authorizedrole("admin"),
