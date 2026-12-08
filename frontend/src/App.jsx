@@ -13,8 +13,7 @@ import Dash from './pages/Admin/dash'
 import Setting from './pages/Admin/setting'
 import UserDetails from './pages/Admin/userdetails'
 import Admin from './pages/Admin/adminLayout'
-function App() {
-  
+function App() {  
   return (
   <div><br></br>
   <div className='text-amber-300 text-2xl font-bold text-center'>VANAKAM NANBARGALE!</div>

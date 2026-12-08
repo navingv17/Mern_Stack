@@ -5,6 +5,7 @@ const userRoutes = require("./routes/userRoutes")
 const authRoutes = require("./routes/authRoutes")
 const errormiddleware =require("./middleware/errorhandlingmiddleware")
 const dotenv=require("dotenv")
+const limiter = require("./middleware/ratelimitmiddleware")
 dotenv.config()
 connectDB()
 const app=express()
@@ -29,8 +30,9 @@ const corsOptions={
 app.use(cors(corsOptions))
 app.use(express.json())
 
+//app.use(limiter)
 app.use("/api/users", userRoutes);
-app.use("/api/auth", authRoutes);
+app.use("/api/auth", limiter,authRoutes);
 app.use(errormiddleware)
 
 app.listen(5001,()=>{
