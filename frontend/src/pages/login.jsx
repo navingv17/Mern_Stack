@@ -42,7 +42,7 @@ function Login(){
     <img src={ki} alt="A clear description of the image" className='block mx-auto w-1/2' /><br></br>
 
     <form onSubmit={print}>
-    <div className="flex flex-col items-center space-y-5 border border-gray-300 rounded-lg p-4 w-fit mx-auto bg-gray-50">
+    <div className="flex flex-col items-center space-y-4 border border-gray-300 rounded-lg p-4 w-fit mx-auto bg-gray-50">
     
     <div>
     Email :  <input required className="border border-gray-300 rounded-md px-3 py-2 focus:outline-2 focus:outline-offset-2 focus:outline-blue-600" 
