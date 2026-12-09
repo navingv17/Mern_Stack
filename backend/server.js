@@ -7,10 +7,11 @@ const errormiddleware =require("./middleware/errorhandlingmiddleware")
 const dotenv=require("dotenv")
 const limiter = require("./middleware/ratelimitmiddleware")
 dotenv.config()
-connectDB()
+connectDB();
+
 const app=express()
 
-const allowedorigins=["http://localhost:5173"]
+const allowedorigins=["http://localhost:5173","mern-stack-kadinama-iru.vercel.app"]
 const corsOptions={
     origin:function(origin,callback){
         if(!origin){
