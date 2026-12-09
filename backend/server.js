@@ -11,7 +11,7 @@ connectDB();
 
 const app=express()
 
-const allowedorigins=["http://localhost:5173","mern-stack-kadinama-iru.vercel.app"]
+const allowedorigins=["http://localhost:5173","https://mern-stack-kadinama-iru.vercel.app"]
 const corsOptions={
     origin:function(origin,callback){
         if(!origin){
